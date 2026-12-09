@@ -4,7 +4,7 @@ Site vitrine statique (HTML/CSS/JS, sans dépendance).
 
 ## Publier sur GitHub Pages
 1. Crée un dépôt nommé `TON-PSEUDO.github.io` (ou n'importe quel nom).
-2. Envoie `index.html`, `assets/` et `README.md` à la racine.
+2. Envoie `index.html`, `yasmine` et `README.md` à la racine.
 3. Settings > Pages > Branch: `main` / root > Save.
 4. Le site est en ligne à `https://TON-PSEUDO.github.io`.
 
