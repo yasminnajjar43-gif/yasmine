@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Yasmine Najjar — Business Computing & E-Business</title>
+<meta name="description" content="Portfolio de Yasmine Najjar, étudiante en 2e année de Licence en Informatique de Gestion (E-Business) à l'ESSECT : IA, bases de données, marketing digital, blockchain.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7F9;--surface:#fff;--ink:#14284B;--muted:#4C5B75;--sand:#E8DDCB;--accent:#1F8A7E;--accent-ink:#fff;--line:#D9DEE7;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0E1A33;--surface:#16264A;--ink:#F1F3F8;--muted:#AEBAD0;--sand:#3A3F52;--accent:#4FC3B3;--accent-ink:#0E1A33;--line:#2B3C63;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0E1A33;--surface:#16264A;--ink:#F1F3F8;--muted:#AEBAD0;--sand:#3A3F52;--accent:#4FC3B3;--accent-ink:#0E1A33;--line:#2B3C63;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 Figtree,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,serif;line-height:1.08;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header.nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font:800 1.15rem 'Bricolage Grotesque',sans-serif;text-decoration:none}
+nav{display:flex;gap:18px;overflow-x:auto;font-size:.95rem;font-weight:500}
+nav a{text-decoration:none;color:var(--muted);white-space:nowrap}nav a:hover{color:var(--ink)}
+section{padding:72px 0}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:10px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 34px}
+/* hero */
+.hero{padding:56px 0 72px}
+.hero .wrap{display:grid;gap:36px;grid-template-columns:1fr;align-items:center}
+@media(min-width:820px){.hero .wrap{grid-template-columns:1.25fr .75fr}}
+.hero h1{font-size:clamp(3rem,11vw,6.2rem);font-weight:800;letter-spacing:-.03em}
+.hero h1 span{display:block;color:var(--accent)}
+.role{font-size:1.2rem;font-weight:500;margin:20px 0 6px}
+.hero p.sub{color:var(--muted);max-width:46ch;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-2px)}
+.photo{justify-self:center;width:min(78vw,340px);aspect-ratio:4/5;background:var(--sand);border-radius:999px 999px 24px 24px;overflow:hidden;position:relative}
+.photo img{position:absolute;inset:auto 0 0 0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.badge{margin-top:18px;display:flex;align-items:center;gap:10px;font-size:.95rem;color:var(--muted)}
+.badge i{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+/* about */
+.about{display:grid;gap:28px}
+@media(min-width:820px){.about{grid-template-columns:1.3fr 1fr}}
+.facts{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.facts li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.facts b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem}
+/* study plan */
+.pillars{display:grid;gap:18px}
+@media(min-width:760px){.pillars{grid-template-columns:1fr 1fr}}
+.pillar{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.pillar h3{font-size:1.3rem;margin-bottom:4px}
+.pillar p{margin:0 0 14px;color:var(--muted);font-size:.97rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 14px;border-radius:999px;background:var(--sand);font-size:.93rem;font-weight:500;border:0;color:var(--ink);font-family:inherit;cursor:default}
+.chip.core{background:var(--accent);color:var(--accent-ink)}
+.note{margin-top:18px;color:var(--muted);font-size:.9rem}
+/* projects */
+.proj{background:var(--ink);color:var(--bg);border-radius:26px;padding:clamp(22px,5vw,44px);display:grid;gap:24px}
+@media(min-width:820px){.proj{grid-template-columns:1.2fr 1fr}}
+.proj h3{font-size:clamp(1.8rem,5vw,2.6rem)}
+.proj p{opacity:.88;margin:12px 0 0}
+.proj ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;align-content:start}
+.proj li{border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 16px}
+.proj .chips .chip{background:rgba(255,255,255,.14);color:inherit}
+:root[data-theme=dark] .proj,:root:not([data-theme=light]) .proj{}
+@media(prefers-color-scheme:dark){.proj{background:var(--surface);color:var(--ink);border:1px solid var(--line)}}
+/* services & timeline */
+.grid3{display:grid;gap:16px}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card p{margin:0;color:var(--muted);font-size:.97rem}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid var(--accent);display:grid;gap:22px}
+.tl b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.1rem}
+.tl span{display:block;color:var(--muted);font-size:.95rem}
+/* contact */
+.contact{text-align:center}
+.contact h2{font-size:clamp(2rem,6vw,3.4rem)}
+.contact .btns{justify-content:center}
+footer{padding:26px 0 40px;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="logo" href="#top">Y. Najjar</a>
+<nav aria-label="Navigation principale"><a href="#apropos">À propos</a><a href="#parcours">Parcours L2</a><a href="#projet">Projet</a><a href="#offres">Compétences</a><a href="#experience">Expériences</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<div>
+<h1>Yasmine <span>Najjar</span></h1>
+<p class="role">Business Computing &amp; E-Business, ESSECT</p>
+<p class="sub">Je relie les besoins métiers, les données et l'IA. Je construis des assistants intelligents et je vise le métier de Business Analyst.</p>
+<div class="btns"><a class="btn main" href="#contact">Me contacter</a><a class="btn" href="#projet">Voir mon projet ParaBot</a></div>
+<p class="badge"><i></i>Disponible pour un stage d'été en Business Analysis</p>
+</div>
+<div class="photo"><img src="assets/yasmine.png" alt="Portrait de Yasmine Najjar" width="340" height="425"></div>
+</div></section>
+
+<section id="apropos"><div class="wrap">
+<h2>À propos</h2>
+<p class="lead">Étudiante en 2e année de Licence en Informatique de Gestion, parcours E-Business, à l'ESSECT (Université de Tunis).</p>
+<div class="about">
+<p>Je développe mes compétences en programmation, bases de données et intelligence artificielle grâce à des projets académiques et à la vie associative. J'aime comprendre un besoin, organiser l'information et en faire une solution numérique utile. Mon objectif : évoluer vers Business Analyst, puis Data Analyst.</p>
+<ul class="facts">
+<li><b>Bac Sciences expérimentales</b>Mention Bien, 2025</li>
+<li><b>Langues</b>Arabe (maternelle), français et anglais (intermédiaire)</li>
+<li><b>Centres d'intérêt</b>Analyse de données, IA, marketing digital, e-commerce</li>
+</ul></div>
+</div></section>
+
+<section id="parcours"><div class="wrap">
+<h2>Mon parcours en 2e année</h2>
+<p class="lead">Les matières que j'étudie, regroupées par domaine. Les puces vertes sont mes matières clés.</p>
+<div class="pillars" id="pillars"></div>
+<p class="note">Pour ajouter une matière, modifie la liste <code>SUBJECTS</code> en bas du fichier index.html.</p>
+</div></section>
+
+<section id="projet"><div class="wrap">
+<h2>Projet phare</h2>
+<p class="lead">Un chatbot construit en binôme et présenté devant un jury.</p>
+<article class="proj">
+<div>
+<h3>ParaBot</h3>
+<p>Assistant conversationnel qui aide à chercher et à découvrir un catalogue de 150 produits pharmaceutiques. Il comprend une recherche par mots-clés et des demandes écrites en langage naturel.</p>
+<div class="chips" style="margin-top:18px"><span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">SQLite</span><span class="chip">Gemini API</span></div>
+</div>
+<ul><li><b>Besoin</b><br>Trouver vite le bon produit dans un catalogue.</li><li><b>Mon rôle</b><br>Conception, organisation des données, tests.</li><li><b>Résultat</b><br>Projet présenté devant un jury.</li></ul>
+</article>
+</div></section>
+
+<section id="offres"><div class="wrap">
+<h2>Ce que je peux apporter</h2>
+<p class="lead">Des compétences concrètes pour un stage, un projet étudiant ou une petite mission.</p>
+<div class="grid3">
+<div class="card"><h3>Analyse des besoins</h3><p>Recueillir les demandes des utilisateurs, structurer l'information et rédiger des documents fonctionnels.</p></div>
+<div class="card"><h3>Prototypes IA et web</h3><p>Créer un chatbot ou une page web avec Python, SQL, HTML, CSS, JavaScript et l'API Gemini.</p></div>
+<div class="card"><h3>Visuels et marketing digital</h3><p>Concevoir affiches et supports sur Canva et Photoshop, avec des notions d'e-commerce et d'acquisition de clients.</p></div>
+</div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+<h2>Expériences et certifications</h2>
+<p class="lead">De l'organisation d'événements à la blockchain.</p>
+<ul class="tl">
+<li><b>Hedera Certified Foundation (HCF)</b><span>The Hashgraph Association, certificat obtenu le 23 novembre 2026</span></li>
+<li><b>Équipe organisatrice, The AI Acquisition System</b><span>Formation en e-commerce et acquisition de clients grâce à l'IA : accueil et orientation des participants</span></li>
+<li><b>Club InfoLab, département Design</b><span>Affiches et supports de communication visuelle, travail en équipe</span></li>
+<li><b>Formations Blockchain et Sponsoring</b><span>Technologies décentralisées, partenariat, financement et promotion d'événements</span></li>
+</ul>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+<h2>Parlons de votre projet</h2>
+<p class="lead" style="margin-inline:auto">Un stage d'été, un projet ou une collaboration : écrivez-moi, je réponds vite.</p>
+<div class="btns"><a class="btn main" href="mailto:yasminnajjar43@gmail.com">Envoyer un e-mail</a><a class="btn" href="https://www.linkedin.com/in/TON-PROFIL" rel="noopener">LinkedIn</a></div>
+</div></section>
+</main>
+
+<footer>© 2026 Yasmine Najjar · ESSECT, Tunis</footer>
+
+<script>
+/* Modifie cette liste pour ajouter ou retirer des matières. core:true = puce verte */
+const SUBJECTS=[
+{t:"Intelligence artificielle",d:"Comprendre et concevoir des assistants intelligents.",s:[["Fondements de l'IA",1],["Chatbots",0],["RAG et agents IA",0],["Gemini API",0]]},
+{t:"Données et systèmes d'information",d:"Organiser, stocker et interroger l'information.",s:[["Bases de données",1],["SQL",0],["Modélisation des données",0],["Systèmes d'information",0]]},
+{t:"Optimisation et décision",d:"Modéliser un problème pour trouver la meilleure solution.",s:[["Théorie des graphes et optimisation",1],["Business Computing",1],["Analyse de données",0]]},
+{t:"Business et marketing digital",d:"Rendre un service visible, utile et rentable.",s:[["Marketing digital",1],["Économie numérique",1],["E-commerce",0],["SEO et GEO",0],["Blockchain",0]]}
+];
+document.getElementById('pillars').innerHTML=SUBJECTS.map(p=>`<div class="pillar"><h3>${p.t}</h3><p>${p.d}</p><div class="chips">${p.s.map(x=>`<span class="chip${x[1]?' core':''}">${x[0]}</span>`).join('')}</div></div>`).join('');
+</script>
+</body>
+</html>
